@@ -221,6 +221,8 @@ Build in Python in five steps. Step 2 includes checking that telemetry and hooks
 - [x] Interview and decisions
 - [x] Spec, diagrams and schema
 - [x] Project folder connected; Python 3.12.7 and Claude Code 2.1.330 confirmed
+- [x] Draft the [build rubric](evals/rubric.md) and [eval cases](evals/cases.md)
+- [ ] Approve the rubric and eval cases (you)
 - [ ] Approve the spec and start the build (you)
 
 **Step 1: Database**

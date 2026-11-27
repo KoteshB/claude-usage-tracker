@@ -36,6 +36,7 @@ Running `schema.sql` again keeps existing data. It does not upgrade tables creat
 | File | Purpose |
 | --- | --- |
 | `schema.sql` | Database tables, indexes and triggers (version 2) |
+| `evals/` | Build rubric and eval cases (draft) |
 | `spec.md` | Design, data model, privacy rules and build plan |
 
 ## Privacy
