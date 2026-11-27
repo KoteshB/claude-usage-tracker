@@ -1,0 +1,29 @@
+# Personal working notes
+notes.md
+
+# Usage records: never commit these
+data/
+backup/
+output/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
