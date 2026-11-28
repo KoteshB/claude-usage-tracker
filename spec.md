@@ -233,7 +233,7 @@ Build in Python in five steps. Step 2 starts by checking, with a temporary hook,
 
 **Step 2: Receiver**
 
-- [ ] Check with a temporary hook that hooks fire in the terminal and VS Code, then remove it (you run the sessions)
+- [x] Check with a temporary hook that hooks fire in the terminal and VS Code, then remove it (you run the sessions)
 - [ ] Write the receiver for telemetry and hook data
 - [ ] Mask skill arguments and drop other parameter values
 - [ ] Test with sample data

@@ -1,0 +1,7 @@
+Query 1:
+Read spec.md, notes.md, schema.sql and everything in evals/. 
+Don’t write code yet. 
+Summarize what you’ll build in each step and what is remaining to complete the step.
+Do not move to next step until finishing a current step.
+Wait for my approval.
+

@@ -9,7 +9,7 @@ A local tracker for your own [Claude Code](https://code.claude.com/docs) use on 
 | Step | Content | Status |
 | --- | --- | --- |
 | 1 | Database | Done |
-| 2 | Receiver for telemetry and hook data | Not started |
+| 2 | Receiver for telemetry and hook data | In progress |
 | 3 | Hooks and status line | Not started |
 | 4 | Dashboard | Not started |
 | 5 | Retention and install scripts | Not started |
