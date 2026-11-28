@@ -23,6 +23,7 @@ Check the task list in `spec.md` for current status. Do not start building until
 - Keep the task list in `spec.md` and the status table in `README.md` accurate. Tick only what is really done.
 - When you reference a website and uses information from the website, always add a link of that website to a list maintained under a section titled References at the bottom of README.md
 - Ask question when anything unclear or contradictory.
+- Anytime you are running quick checks to validate design, create a md file under design-tests for the specific check and update it with a Step-by-Step Action plan and provide results in that document when those tests are completed. Also copy code of any temporary and permanent source files created during such tests so that those design tests can be run in isolation
 
 ## Evals
 
