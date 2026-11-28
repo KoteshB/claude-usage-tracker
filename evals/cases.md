@@ -1,6 +1,6 @@
 # Eval cases
 
-Used by [rubric.md](rubric.md). Status: draft, not yet automated.
+Used by [rubric.md](rubric.md). Status: approved, not yet automated.
 
 **Type:** Auto is checked by a script with sample data. Manual needs a real Mac session.
 **Step:** the build step from which the case applies. Rerun earlier cases after each later step.

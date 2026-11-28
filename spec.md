@@ -174,7 +174,7 @@ If a hook can't reach the receiver, it writes the skill run to a JSON Lines file
 {"at":"2026-11-27T22:05:00Z","session_id":"abc123","prompt_id":"p-01","skill_name":"myskill","trigger":"user-slash","args_masked":"fix login"}
 ```
 
-- **File:** `~/projects/claude-usage-tracker/backup/skill_runs-YYYY-MM-DD.jsonl`, one record per line. The example values are made up.
+- **File:** `backup/skill_runs-YYYY-MM-DD.jsonl` inside the project folder, wherever it is, one record per line. The example values are made up.
 - **Writers:** the `UserPromptExpansion` hook for typed commands, and an added hook on the `Skill` tool for skills Claude picks.
 - **Privacy:** arguments are masked and, if too long, shortened before they are written.
 - **Reload:** when the receiver starts, it loads the files into SQLite, skips records already stored and deletes each loaded file. Records are matched on session ID, prompt ID and skill name.
@@ -201,12 +201,12 @@ The database stores names, numbers and masked skill arguments, never prompts, re
 - Masking replaces API keys, tokens, passwords, private keys, URL credentials, email addresses and long random-looking strings. Your home folder path becomes `~`.
 - Raw error messages are dropped because they can quote values. Only error type and status code are kept.
 - Prompt, response and raw API body logging stay off.
-- Detail rows are deleted after 90 days. Daily totals are kept.
+- Detail rows are deleted after 90 days, including session records and limit snapshots. Daily totals are kept. They hold no counts of tool calls, errors, hook runs or sub-agent runs.
 
 Known limits:
 
 - **Skill parameters:** masking works by pattern, so an unusual secret or sensitive plain text can slip through.
-- **Collector downtime:** telemetry sent while it is not running should be treated as lost, so it starts at login. Skill runs alone are saved to a backup file.
+- **Collector downtime:** telemetry sent while it is not running should be treated as lost, so it starts at login (added in Step 5; until then it is started by hand). Skill runs alone are saved to a backup file.
 - **Status line:** user reports say the VS Code chat panel does not run it. Expect no plan limits there, and a session name only if you set one.
 - **VS Code hooks:** some users report hooks not firing in the extension, so this is tested first.
 - **Parallel sub-agents:** token totals split by agent type; two runs of the same type may not be separable.
@@ -214,7 +214,7 @@ Known limits:
 
 ## Build plan and checks
 
-Build in Python in five steps. Step 2 includes checking that telemetry and hooks arrive from both VS Code and the terminal.
+Build in Python in five steps. Step 2 starts by checking, with a temporary hook, that hooks fire in both VS Code and the terminal. It also checks that telemetry arrives from both.
 
 **Step 0: Planning**
 
@@ -222,17 +222,18 @@ Build in Python in five steps. Step 2 includes checking that telemetry and hooks
 - [x] Spec, diagrams and schema
 - [x] Project folder connected; Python 3.12.7 and Claude Code 2.1.330 confirmed
 - [x] Draft the [build rubric](evals/rubric.md) and [eval cases](evals/cases.md)
-- [ ] Approve the rubric and eval cases (you)
-- [ ] Approve the spec and start the build (you)
+- [x] Approve the rubric and eval cases (you)
+- [x] Approve the spec and start the build (you)
 
 **Step 1: Database**
 
 - [x] Write the schema file, `schema.sql`
 - [x] Test it with sample rows
-- [ ] Create the database on your Mac (you)
+- [x] Create the database on your Mac (you)
 
 **Step 2: Receiver**
 
+- [ ] Check with a temporary hook that hooks fire in the terminal and VS Code, then remove it (you run the sessions)
 - [ ] Write the receiver for telemetry and hook data
 - [ ] Mask skill arguments and drop other parameter values
 - [ ] Test with sample data
@@ -254,12 +255,13 @@ Build in Python in five steps. Step 2 includes checking that telemetry and hooks
 - [ ] Skill and agent ranking
 - [ ] Errors and slow steps
 - [ ] Date, project and branch filters
-- [ ] Build on demand and daily
+- [ ] Build on demand (the daily run is added in Step 5)
 
 **Step 5: Retention and install**
 
 - [ ] 90-day roll-up to daily totals
 - [ ] Install and uninstall scripts that work on any Mac
+- [ ] Start the receiver at login and build the dashboard daily, set up by the install script
 - [ ] Run the install script and pass the checks below (you)
 
 Done when all of these pass:

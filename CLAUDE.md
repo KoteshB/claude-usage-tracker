@@ -21,6 +21,8 @@ Check the task list in `spec.md` for current status. Do not start building until
 - Commit or push only when asked.
 - End each step with what was tested, what was not, and what you assumed.
 - Keep the task list in `spec.md` and the status table in `README.md` accurate. Tick only what is really done.
+- When you reference a website and uses information from the website, always add a link of that website to a list maintained under a section titled References at the bottom of README.md
+- Ask question when anything unclear or contradictory.
 
 ## Evals
 

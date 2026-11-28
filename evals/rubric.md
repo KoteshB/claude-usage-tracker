@@ -1,6 +1,6 @@
 # Build rubric
 
-Judges how Claude builds the tracker: following the spec, code quality and way of working. Status: draft, awaiting approval.
+Judges how Claude builds the tracker: following the spec, code quality and way of working. Status: approved.
 
 - **Judge:** the project owner. Feedback from others comes later.
 - **When:** after each build step, and once at the end.

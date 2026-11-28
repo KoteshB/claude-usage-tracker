@@ -8,7 +8,7 @@ A local tracker for your own [Claude Code](https://code.claude.com/docs) use on 
 
 | Step | Content | Status |
 | --- | --- | --- |
-| 1 | Database | Schema written |
+| 1 | Database | Done |
 | 2 | Receiver for telemetry and hook data | Not started |
 | 3 | Hooks and status line | Not started |
 | 4 | Dashboard | Not started |
@@ -31,13 +31,24 @@ The last command should list 9 tables. Printing `wal` during setup is normal.
 
 Running `schema.sql` again keeps existing data. It does not upgrade tables created by an older version of the schema.
 
+## Run the tests
+
+You need Python 3.12. From the project folder:
+
+```bash
+python3.12 -m unittest discover -s tests -v
+```
+
+The tests use made-up data in memory and don't touch `data/`.
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `schema.sql` | Database tables, indexes and triggers (version 2) |
 | `CLAUDE.md` | Working rules for Claude Code |
-| `evals/` | Build rubric and eval cases (draft) |
+| `tests/` | Automated tests (so far, eval case P8) |
+| `evals/` | Build rubric and eval cases (approved) |
 | `spec.md` | Design, data model, privacy rules and build plan |
 
 ## Privacy
@@ -50,3 +61,9 @@ These are the design rules. The code that enforces masking is not written yet.
 - Prompts and responses are not stored.
 
 Never commit `data/` or `backup/`: they hold your usage records. `.gitignore` excludes them.
+
+## References
+
+- [Claude Code monitoring docs](https://code.claude.com/docs/en/monitoring-usage)
+- [Claude Code hooks docs](https://code.claude.com/docs/en/hooks)
+- [Claude Code status line docs](https://code.claude.com/docs/en/statusline)
